@@ -1,0 +1,35 @@
+.bg-color {
+    background-color: #F4F7FC;
+    border: 1px solid #F4F7FC;
+    border-radius: 10px;
+}
+
+
+.cancel-color {
+    background-color: #EC3535;
+    color: white;
+}
+
+.okcolor {
+    background-color: #3D7CCA;
+    color: white
+}
+
+
+.tablehead {
+    background-color: #8FABC9;
+    border: 1px solid #8FABC9;
+    border-radius: 9px;
+    color: white;
+}
+
+table {
+    border-collapse: separate;
+    border-spacing: 0 20px;
+    overflow-x: auto;
+    border-color: #D2E7F1;
+
+    th {
+        font-weight: 700;
+    }
+}
