@@ -321,7 +321,7 @@ export class ViewShipmentComponent implements OnInit, OnDestroy {
       size: "lg",
       centered: true,
       windowClass: "modal-dialog-centered",
-      backdrop: 'static'
+      backdrop: true
     })
     modalRef.componentInstance.shipId = id;
   }
