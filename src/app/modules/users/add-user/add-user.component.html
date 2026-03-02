@@ -12,6 +12,29 @@
                     'add-user'? 'Add User Details' : 'Edit User Details'}}</h2>
             </div>
             <div fxLayout="row" fxLayoutGap="20px">
+                     <button *ngIf="isEditMode" class="btn btn-newPrimary p-12 text-white btncolor" (click)="openChangePassword()">
+                Reset Password
+              </button>
+
+              <!-- Backdrop -->
+              <div class="popup-backdrop" *ngIf="showChangePasswordModal"></div>
+
+              <!-- Popup Modal -->
+              <div class="popup-container" *ngIf="showChangePasswordModal">
+              <!-- <div class="popup-header">
+                  <h2>Change Password</h2>
+                  <button class="close-btn" (click)="closeChangePassword()">×</button>
+                </div>-->
+
+                <div class="popup-body">
+                  <app-change-password-popup *ngIf="showChangePasswordModal" [userId]="userId"
+                                             (passwordChanged)="closeChangePassword()"
+                                             (cancel)="closeChangePassword()">
+                  </app-change-password-popup>
+                </div>
+              </div>
+             
+
                 <button [disabled]="isLoading" class="btn btn-newPrimary p-12 text-white btncolor"
                     (click)="addUser()">{{componentAccessFor
                     ==='add-user'? 'Add User':'Save Changes'}}</button>
@@ -132,7 +155,8 @@
                             <input [formControl]="passwordFieldAsFormControl"
                                 matInput maxLength="25"
                                 [type]="passwordVisible?'text': 'password'"
-                                [required]="this.componentAccessFor === 'add-user'">
+                                [required]="this.componentAccessFor === 'add-user'"
+                                            autocomplete = "new-password">
                             <mat-icon matSuffix
                                 class="secondary-text cursor-pointer"
                                 (click)="passwordVisible=!passwordVisible"

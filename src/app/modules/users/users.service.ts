@@ -78,4 +78,10 @@ export class UsersService {
     
   }
 
+  
+    resetUserPassword(userId: number, newPassword: string): Observable<any> {
+    return this.http.post<any>(
+      `${this.API_USERS_URL}/user/admin/reset-password`,{userId: userId,newPassword: newPassword});
+  }
+
 }

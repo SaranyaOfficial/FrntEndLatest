@@ -18,6 +18,7 @@ import { NgxTrimDirectiveModule } from 'ngx-trim-directive';
 import { TrimWhiteSpaceModule } from 'src/app/shared/directives/trim-white-space/trim-white-space.module';
 import { AddUserComponent } from './add-user/add-user.component';
 import { LoaderModule } from "../loader/loader.module";
+import { ChangePasswordPopupComponent } from './change-password-popup/change-password-popup.component';
 
 const routes: Routes = [
   {
@@ -39,13 +40,18 @@ const routes: Routes = [
     }
   },
   { path: '**', redirectTo: '', pathMatch: 'full' },
+  {
+    path: 'change-password-popup',
+    component: ChangePasswordPopupComponent
+  }
 ]
 
 @NgModule({
   declarations: [
     UsersComponent,
     AddUsersComponent,
-    AddUserComponent
+    AddUserComponent,
+    ChangePasswordPopupComponent
   ],
   imports: [
     CommonModule,
