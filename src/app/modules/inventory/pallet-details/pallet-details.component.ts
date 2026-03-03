@@ -191,6 +191,8 @@ export class PalletDetailsComponent implements OnInit {
   }
 
   updatePalletStatusApi(event: any) {
+    this.toastrService.error("Pallet status update is disabled.");
+    return;
     const updatePalletStatusSub = this.inventoryService.updatePalletStatus(event).subscribe((res: any) => {
       this.spinner.hide();
       if (res.statusCode === 200 || res.statusCode === 201) {
@@ -235,6 +237,9 @@ export class PalletDetailsComponent implements OnInit {
   }
 
   updatePalletStatus() {
+    // Block pallet update
+    this.toastrService.error("Pallet status update is disabled.");
+    return;
     const modalRef = this.modalService.open(UpdateStatusModalComponent, {
       size: "md",
       centered: true,
@@ -247,9 +252,9 @@ export class PalletDetailsComponent implements OnInit {
 
     modalRef.result.then((resObject) => {
       this.spinner.show();
-      const { quiltStatusId, retiredStatusId } = resObject;
-
-      this.updatePalletStatusApi({ palletStatusId: quiltStatusId, retiredStatusId, palletIds });
+      const { quiltStatusId, retiredStatusId,quiltRepairTypes } = resObject;
+      this.spinner.hide();
+      this.updatePalletStatusApi({ palletStatusId: quiltStatusId, retiredStatusId, quiltRepairTypes,palletIds });
     }).catch((res) => { })
   }
 

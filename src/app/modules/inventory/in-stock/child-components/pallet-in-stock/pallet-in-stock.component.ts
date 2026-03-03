@@ -182,6 +182,8 @@ export class PalletInStockComponent implements OnInit, OnChanges {
   }
 
   updatePalletStatus() {
+    this.toastr.error("Pallet status update is disabled.");
+    return;
     if (!this.palletIds.length) {
       this.toastr.error("Please select one or more pallets to update their status.")
     } else {
@@ -201,10 +203,10 @@ export class PalletInStockComponent implements OnInit, OnChanges {
       modalRef.componentInstance.fromPallet = true;
       modalRef.result.then((resObject) => {
         this.spinner.show();
-        const { quiltStatusId, retiredStatusId } = resObject
+        const { quiltStatusId, retiredStatusId,quiltRepairTypes } = resObject
         console.log(modalRef.componentInstance.fromPallet);
-
-        this.updateStatus.emit({ palletStatusId:quiltStatusId, retiredStatusId, palletIds });
+        this.spinner.hide();
+        this.updateStatus.emit({ palletStatusId:quiltStatusId, retiredStatusId,quiltRepairTypes, palletIds });
       }).catch((res) => { })
     }
   }

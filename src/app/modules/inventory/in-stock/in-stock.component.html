@@ -100,11 +100,14 @@
               Customer</button>
           </ng-container>
           <div fxLayout="row" fxLayoutGap="20px" class="border-left ps-3">
-            <ng-container
-              *ngIf="masterAdminRoles.includes(loggedInUserRole) || [this.roleEnum.serviceManager].includes(loggedInUserRole)">
-              <button class="btn btn-newPrimary btncolor p-12  mt-xl-0 mt-3" (click)="updateStatus()">{{!tabIndex ?
-                'Update Quilt Status' : 'Update Pallet Status'}}</button>
-            </ng-container>
+            <ng-container *ngIf="masterAdminRoles.includes(loggedInUserRole) || [this.roleEnum.serviceManager].includes(loggedInUserRole)">
+        <!--<button class="btn btn-newPrimary btncolor p-12  mt-xl-0 mt-3" (click)="updateStatus()">{{!tabIndex ?'Update Quilt Status' : 'Update Pallet Status'}}</button>-->
+        <button *ngIf="tabIndex !== 1"
+                      class="btn btn-newPrimary btncolor p-12 mt-xl-0 mt-3"
+                      (click)="updateStatus()">
+                {{!tabIndex ? 'Update Quilt Status' : 'Update Pallet Status'}}
+       </button>
+        </ng-container>
             <!-- Consignment to be add button  -->
             <ng-container *ngIf="![this.roleEnum.consignAdmin,this.roleEnum.consignManager].includes(loggedInUserRole)">
               <ng-container *ngIf="!tabIndex ;else reprintQRCode">
