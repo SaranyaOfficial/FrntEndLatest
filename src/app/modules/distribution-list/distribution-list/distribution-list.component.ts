@@ -24,6 +24,8 @@ export class DistributionListComponent implements OnInit {
   totalLists: number;
   pageSizeOptions: number[] = [5, 10];
   isLoading: boolean = false;
+  SortDescendingOrder: boolean = false;
+  sortByColumn: string;
 
   constructor(
     private distributionService: DistributionService,
@@ -47,8 +49,8 @@ export class DistributionListComponent implements OnInit {
   initform() {
     this.distributionListForm = this.fb.group({
       searchBy: "",
-      sortByColumn: 'name',
-      sortAscendingOrder: "asc",
+      sortByColumn: "",
+      SortDescendingOrder: false,
       pageNumber: 1,
       pageSize: 10
     })
@@ -72,6 +74,24 @@ export class DistributionListComponent implements OnInit {
       this.cd.detectChanges();
     })
     this.unsubscribe.push(listSub);
+  }
+
+  sort(column: string) {
+
+    if (this.sortByColumn === column) {
+      this.SortDescendingOrder = !this.SortDescendingOrder;
+    }
+    else {
+      this.sortByColumn = column;
+      this.SortDescendingOrder = false;
+    }
+
+    this.distributionListForm.patchValue({
+      sortByColumn: this.sortByColumn,
+      SortDescendingOrder: this.SortDescendingOrder
+    });
+
+    this.getAllDistributionList();
   }
 
   onSearchByValueChange() {

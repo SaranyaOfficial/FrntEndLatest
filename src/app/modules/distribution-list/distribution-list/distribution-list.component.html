@@ -21,9 +21,27 @@
                     <th>
                         Sr. No.
                     </th>
-                    <th>List Name</th>
-                    <th>List Owner</th>
-                    <th>Date of Creation</th>
+                    <!-- List Name -->
+                <th (click)="sort('name')" class="cursor">
+                  <div class="list-name-header text-center">
+                    List Name
+                    <i class="fa fa-sort ms-2" aria-hidden="true"></i>
+                  </div>
+                </th>
+                <!-- List Owner -->
+                <th (click)="sort('ownerName')" class="cursor">
+                  <div class="list-ownerName-header text-center">
+                    List Owner
+                    <i class="fa fa-sort ms-2" aria-hidden="true"></i>
+                  </div>
+                </th>
+                <!-- Date -->
+                <th (click)="sort('createdDate')" class="cursor">
+                  <div class="list-createdDate-header text-center">
+                    Date of Creation
+                    <i class="fa fa-sort ms-2" aria-hidden="true"></i>
+                  </div>
+                </th>
                     <th></th>
                 </tr>
             </thead>
