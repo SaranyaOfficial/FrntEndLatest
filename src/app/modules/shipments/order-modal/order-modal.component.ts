@@ -25,6 +25,8 @@ export class OrderModalComponent implements OnInit {
   // 🔽 Drill-down data
   groupedShipmentDetails: any[] = [];
   unassignedQuilts: any[] = [];
+  sortByColumn: string;
+  SortDescendingOrder: boolean = false;
 
   constructor(public modal: NgbActiveModal,
     private activatedRoute: ActivatedRoute,
@@ -72,4 +74,31 @@ export class OrderModalComponent implements OnInit {
   getBillOfLading(){
     const billOfLadingSub = this.pdfService.getBillOfLading(this.shipId);
   }
+  extractNumber(value: string): number {
+    if (!value) return 0;
+    const match = value.match(/\d+/); // gets numeric part
+    return match ? Number(match[0]) : 0;
+  }
+  sortPalletSerial(column: string) {
+
+    if (this.sortByColumn === column) {
+      this.SortDescendingOrder = !this.SortDescendingOrder;
+    } else {
+      this.sortByColumn = column;
+      this.SortDescendingOrder = false;
+    }
+
+    this.groupedShipmentDetails.sort((a, b) => {
+
+      const valA = this.extractNumber(a[column]);
+      const valB = this.extractNumber(b[column]);
+
+      if (this.SortDescendingOrder) {
+        return valB - valA;
+      } else {
+        return valA - valB;
+      }
+    });
+  }
+
 }
