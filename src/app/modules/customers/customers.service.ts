@@ -50,7 +50,7 @@ export class CustomersService {
 
   //location tab api(s)
   getAllLocations(formValues: any, customerGroupId: string | number): Observable<any> {
-    return this.http.get<any>(`${this.API_USERS_URL}/Locations/GetLocationDetailsByCustomerGroupId/${customerGroupId}?LocationTypeId=${formValues.locationTypeId}&SearchBy=${formValues.searchBy}&SortByColumn=${formValues.sortByColumn}&SortAscendingOrder=${formValues.sortAscendingOrder}&PageNumber=${formValues.pageNumber}&PageSize=${formValues.pageSize}`);
+    return this.http.get<any>(`${this.API_USERS_URL}/Locations/GetLocationDetailsByCustomerGroupId/${customerGroupId}?LocationTypeId=${formValues.locationTypeId}&SearchBy=${formValues.searchBy}&SortByColumn=${formValues.sortByColumn}&SortDescendingOrder=${formValues.SortDescendingOrder}&PageNumber=${formValues.pageNumber}&PageSize=${formValues.pageSize}`);
   }
 
   removeLocation(locationId: string | number): Observable<any> {

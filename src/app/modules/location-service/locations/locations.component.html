@@ -23,12 +23,27 @@
                     <th>
                         Sr. No.
                     </th>
-                    <th>Name</th>
+                   <th (click)="sort('name')" class="cursor">
+                      <div class="list-name-header text-center">
+                        Name
+                        <i class="fa fa-sort ms-2" aria-hidden="true"></i>
+                      </div>
+                    </th>
                     <th>Type</th>
                     <!-- <th>Region</th> -->
                     <th>Address</th>
-                    <th>City</th>
-                    <th>State</th>
+                    <th (click)="sort('city')" class="cursor">
+                      <div class="list-city-header text-center">
+                        City
+                        <i class="fa fa-sort ms-2" aria-hidden="true"></i>
+                      </div>
+                    </th>
+                     <th (click)="sort('state')" class="cursor">
+                      <div class="list-state-header text-center">
+                        State
+                        <i class="fa fa-sort ms-2" aria-hidden="true"></i>
+                      </div>
+                    </th>
                     <th>Zip</th>
                     <th>Phone No.</th>
                     <th></th>

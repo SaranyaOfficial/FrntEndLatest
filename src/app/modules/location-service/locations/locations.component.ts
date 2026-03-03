@@ -30,6 +30,8 @@ export class LocationsComponent implements OnInit, OnDestroy {
   pageSizeOptions: number[] = [5, 10];
   isLoading: boolean = false;
   locationId: number = 4;
+  SortDescendingOrder: boolean = false;
+  sortByColumn: string;
   constructor(
     private customersService: CustomersService,
     private spinner: NgxSpinnerService,
@@ -55,8 +57,8 @@ export class LocationsComponent implements OnInit, OnDestroy {
       // locationId: this.locationId ,
       locationTypeId: this.locationId,
       searchBy: "",
-      sortByColumn: 'name',
-      sortAscendingOrder: "asc",
+      sortByColumn: "",
+      SortDescendingOrder: false,
       pageNumber: 1,
       pageSize: 10
     })
@@ -112,6 +114,23 @@ export class LocationsComponent implements OnInit, OnDestroy {
       }
       );
     this.unsubscribe.push(deleteUser);
+  }
+  sort(column: string) {
+
+    if (this.sortByColumn === column) {
+      this.SortDescendingOrder = !this.SortDescendingOrder;
+    }
+    else {
+      this.sortByColumn = column;
+      this.SortDescendingOrder = false;
+    }
+
+    this.locationListForm.patchValue({
+      sortByColumn: this.sortByColumn,
+      SortDescendingOrder: this.SortDescendingOrder
+    });
+
+    this.getAllLocationsForService();
   }
 
   onSearchByValueChange() {
