@@ -30,6 +30,7 @@ import { MapLocationComponent } from './dashboard/modal/map-location/map-locatio
 import { ChartModalComponent } from './dashboard/modal/chart-modal/chart-modal.component';
 import { ThresholdLimitModalComponent } from './dashboard/modal/threshold-limit-modal/threshold-limit-modal.component';
 import { LoaderModule } from "../loader/loader.module";
+import { PalletDetailsComponent } from './dashboard/modal/pallet-details/pallet-details.component';
 
 
 const routes: Routes = [
@@ -55,6 +56,7 @@ const routes: Routes = [
     MapLocationComponent,
     ChartModalComponent,
     ThresholdLimitModalComponent
+    PalletDetailsComponent
   ],
   imports: [
     CommonModule,

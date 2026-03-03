@@ -11,6 +11,7 @@ import {
 import { FilterByCompanyComponent } from './modal/filter-by-company/filter-by-company.component';
 import { LocationDetailsComponent } from './modal/location-details/location-details.component';
 import { DashboardService } from './dashboard.service';
+import { InventoryService } from '../../inventory/inventory.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { BehaviorSubject, debounceTime, Subscription } from 'rxjs';
@@ -29,6 +30,8 @@ import { ChartModalComponent } from './modal/chart-modal/chart-modal.component';
 import { FetchQuiltTypesService } from 'src/app/shared/services/fetch-quilt-types.service';
 import { ThresholdLimitModalComponent } from './modal/threshold-limit-modal/threshold-limit-modal.component';
 import { ReportsService } from '../../reports/reports.service';
+import { PalletDetailsComponent } from './modal/pallet-details/pallet-details.component';
+import { ScannerModalComponent } from '../../inventory/scanner-modal/scanner-modal.component';
 
 enum Tabs {
   "leased" = 0,
@@ -137,6 +140,11 @@ export class DashboardComponent implements OnInit {
   mapLocationDetails: any[] = []
   dateRange: boolean = false;
   dateRangeCustom: boolean = true;
+  //Add new
+  isPalletScan: boolean = false;
+  output: string = "";
+  newPallets: any[] = [];
+  totalQuilts: number = 0;
   private _items$ = new BehaviorSubject<[]>([]);
   private _items$1 = new BehaviorSubject<[]>([]);
   private unsubscribe: Subscription[] = [];
@@ -334,6 +342,7 @@ export class DashboardComponent implements OnInit {
   constructor(
     private modalService: NgbModal,
     private dashboardService: DashboardService,
+    private InventoryService: InventoryService,
     private spinner: NgxSpinnerService,
     private toastr: ToastrService,
     private cd: ChangeDetectorRef,
@@ -1254,6 +1263,101 @@ export class DashboardComponent implements OnInit {
   quiltLookupSearch() {
     this.onSearchByValueChange()
   }
+  palletLookupSearch() {
+    this.isPalletScan = true;
+    const serialNumber = this.quiltLookupForm.get("serialNumber")?.value;
+    this.loadPalletAndOpenPopup(serialNumber);
+    // Clear so Quilt lookup does not show
+    this.quiltLookupForm.get("serialNumber")?.patchValue("");
+  }
+ 
+  private loadPalletAndOpenPopup(serialNumber: string) {
+    const serial = serialNumber?.trim();
+ 
+    if (!serial) {
+      this.toastr.warning("Please enter a pallet serial number");
+      return;
+    }
+ 
+    this.spinner.show();
+ 
+    this.dashboardService.getPalletDetails(serial).subscribe({
+      next: (res: any) => {
+        this.spinner.hide();
+        console.log(" Pallet Details Response:", res);
+ 
+        const palletData = res?.data?.palletList?.pallets?.[0];
+ 
+        if (!palletData) {
+          this.toastr.error("Pallet not found");
+          return;
+        }
+ 
+        // Map only what popup needs
+        const palletDataMapped = {
+          serialNumber: palletData.serialNumber ?? "",
+          description:
+            palletData.description ??
+            palletData.customerFacingDescription ??
+            palletData.palletDescription ??
+            "--",
+          totalQuilts: palletData.totalQuilts ?? palletData.quiltCount ?? 0,
+          palletStatus: palletData.palletStatus ?? "--",
+          location: palletData.location ?? "--"
+        };
+ 
+ 
+        console.log("Mapped Pallet Data:", palletDataMapped);
+ 
+        this.openPalletDetailModal(palletDataMapped);
+      },
+      error: (err) => {
+        this.spinner.hide();
+        console.error(" Pallet Details Error:", err);
+        this.toastr.error("Failed to fetch pallet details");
+      }
+    });
+  }
+ 
+  openScannerModalForPallet() {
+    const modalRef = this.modalService.open(ScannerModalComponent, {
+      size: "lg",
+      centered: true,
+      windowClass: "modal-dialog-centered",
+      backdrop: 'static'
+    });
+ 
+    modalRef.result.then((result) => {
+      console.log(" QR Scan Result:", result);
+ 
+      // If your scanner returns { output: 'P12345' }
+      const scannedValue = (result?.output || result || "").toString().trim();
+ 
+      if (!scannedValue) {
+        this.toastr.warning("No pallet number scanned");
+        return;
+      }
+ 
+      //Add new
+      this.isPalletScan = true;
+      this.loadPalletAndOpenPopup(scannedValue);
+      // Put scanned value into the input field 
+      this.quiltLookupForm.controls['serialNumber'].patchValue("");
+
+    }).catch(() => {
+      // Modal dismissed – do nothing
+    });
+  }
+ 
+  openPalletDetailModal(data: any) {
+    const modalRef = this.modalService.open(PalletDetailsComponent, {
+      size: "md",
+      centered: true,
+      backdrop: true
+    });
+    modalRef.componentInstance.palletData = data;
+  }
+
   locationLookupSearch() {
     const locationValue = this.quiltLocationLookupForm.controls.searchByLocation.value;
     let location = this.mapLocationDetails.find(x => x.locationName === locationValue);
@@ -2307,6 +2411,9 @@ resetCharts(){
     //   this.openLocationModal();
     // })
     // this.subscriptions.push(searchByValueSub);
+    if (this.isPalletScan) {
+      return;
+    }
     this.quiltLookupForm.controls.serialNumber.value;
     this.spinner.show();
     const quiltLookup = this.dashboardService.getQuiltsLookup(this.quiltLookupForm.controls.serialNumber.value).subscribe((res) => {

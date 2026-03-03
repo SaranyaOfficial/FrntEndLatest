@@ -50,6 +50,26 @@ export class DashboardService {
     return this.http.post<any>(`${this.API_USERS_URL}/dashboard/GetAllQuiltsMovement?SortByColumn=${filterObj.sortByColumn}&SortDescendingOrder=${filterObj.sortDescendingOrder}&SearchBy=${filterObj.searchBy}&PageNumber=${filterObj.pageNumber}&PageSize=${filterObj.pageSize}`, { orderTypeId, regionId, locationTypeId, companyType, CustomerGroupIds, locationIds, startDate, endDate, allDetailsRequired, orderNickName });
   }
 
+  //Add new
+  getPalletDetails(serial: string): Observable<any> {
+    return this.http.get<any>(`${this.API_USERS_URL}/Pallets/GetPalletsForCompany?palletNumber=${serial}`);
+  }
+ 
+  getPalletQuiltCount(body: any): Observable<any> {
+    return this.http.post<any>(
+      `${this.API_USERS_URL}/Quilts/GetQuiltPalletDetailsBySerialNumber`,
+      body,
+      { headers: { 'Content-Type': 'application/json' } }
+    );
+  }
+ 
+  // ✅ Optional future feature → Get pallet list from /api/Pallets
+  getAllPallets(): Observable<any> {
+    return this.http.get<any>(
+      `${this.API_USERS_URL}/Pallets`
+    );
+  }
+
   getCompaniesRegion(): Observable<any> {
     return this.http.get<any>(`${this.API_USERS_URL}/Generic/companies`)
   }

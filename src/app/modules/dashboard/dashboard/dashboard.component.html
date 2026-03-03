@@ -22,6 +22,33 @@
             <span><img src="../../../../assets/logos/search-icon.png" alt="Search"></span>
             <input  placeholder="Search" class="w-100 form-control p-0">
         </div> -->
+        <!-- Pallet Lookup Field -->
+            <mat-form-field appearance="outline" class="w-25 input-pdt fs-16 searchBox">
+            <mat-icon *ngIf="quiltLookupForm?.controls?.serialNumber?.value?.length > 0"
+
+                            matSuffix class="sub-prefix cursor"
+
+                            (click)="palletLookupSearch()">
+
+                    search
+            </mat-icon>
+            
+                <input matInput
+
+                        placeholder="Pallet Lookup"
+
+                        formControlName="serialNumber"
+
+                        (keyup.enter)="palletLookupSearch()"/>
+            </mat-form-field>
+            <!-- QR Scan Click Text + Icon -->
+            <div class="scan-wrapper cursor" (click)="openScannerModalForPallet()">
+            <span class="scan-text">Or click here to scan QR</span>
+            <img src="../../../../assets/logos/QR.svg" class="scan-icon" />
+            </div>
+            
+                <!-- Quilt Lookup Field -->
+ 
 
         <mat-form-field appearance="outline" class="w-25 input-pdt fs-16 searchBox">
             <mat-icon *ngIf="quiltLookupForm?.controls?.serialNumber?.value?.length > 0" matSuffix
