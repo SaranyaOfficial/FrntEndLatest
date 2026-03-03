@@ -22,6 +22,9 @@ export class OrderModalComponent implements OnInit {
   }
   orderDetails: any;
   isLoading:boolean=false;
+  // 🔽 Drill-down data
+  groupedShipmentDetails: any[] = [];
+  unassignedQuilts: any[] = [];
 
   constructor(public modal: NgbActiveModal,
     private activatedRoute: ActivatedRoute,
@@ -38,18 +41,33 @@ export class OrderModalComponent implements OnInit {
     this.isLoading=true;
     const shipmentDetailSub = this.shipmentsService.getShipmentDetails(this.shipId).subscribe((res) => {
       
-      if (res.statusCode === 200) {
-        this._items$.next(res?.data?.shipmentInfo);
-        this.orderDetails = res?.data;
-      } else {
-        this._items$.next([]);
-        if (res.message) {
-          this.toastr.error(res.message)
+       if (res.statusCode === 200) {
+
+          const details = res?.data?.shipmentInfo || [];
+          this._items$.next(details);
+          this.orderDetails = res?.data;
+          this.groupedShipmentDetails = res?.data?.pallets || [];
+          this.unassignedQuilts = res?.data?.unassignedQuilts || [];
+
+
+        } else {
+
+          this._items$.next([]);
+          this.groupedShipmentDetails = [];
+          this.unassignedQuilts = [];
+
+          if (res.message) {
+            this.toastr.error(res.message);
+          }
         }
-      }
+
       this.isLoading=false;
     });
     this.unsubscribe.push(shipmentDetailSub);
+  }
+  togglePallet(index: number) {
+    this.groupedShipmentDetails[index].isExpanded =
+      !this.groupedShipmentDetails[index].isExpanded;
   }
   getBillOfLading(){
     const billOfLadingSub = this.pdfService.getBillOfLading(this.shipId);
