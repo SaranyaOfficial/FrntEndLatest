@@ -19,10 +19,18 @@
         <table class="table">
             <thead>
                 <tr class="tablelight text-center">
-                    <th width="15.5%">
-                        Customer No.
-                    </th>
-                    <th width="15.5%">Name</th>
+                   <th width="15.5%" (click)="sort('customerNumber')" class="cursor">
+                  <div class="list-customerNumber-header text-center">
+                    Customer No.
+                    <i class="fa fa-sort ms-2" aria-hidden="true"></i>
+                  </div>
+                </th>
+                <th width="15.5%" (click)="sort('name')" class="cursor">
+                  <div class="list-name-header text-center">
+                    Name
+                    <i class="fa fa-sort ms-2" aria-hidden="true"></i>
+                  </div>
+                </th>
                     <!-- <th width="12%">Epicor Customer</th> -->
                     <th width="12%">Freight Forwarder</th>
                     <th width="20%">Address</th>

@@ -28,7 +28,7 @@ export class CustomersService {
     return this.http.post<any>(`${this.API_USERS_URL}/Customers`, payload);
   }
   getAllCustomers(formValues: any): Observable<any> {
-    return this.http.get<any>(`${this.API_USERS_URL}/CustGroup?SearchBy=${formValues.searchBy}&SortByColumn=${formValues.sortByColumn}&SortAscendingOrder=${formValues.sortAscendingOrder}&PageNumber=${formValues.pageNumber}&PageSize=${formValues.pageSize}`);
+    return this.http.get<any>(`${this.API_USERS_URL}/CustGroup?SearchBy=${formValues.searchBy}&SortByColumn=${formValues.sortByColumn}&SortDescendingOrder=${formValues.SortDescendingOrder}&PageNumber=${formValues.pageNumber}&PageSize=${formValues.pageSize}`);
   }
 
   //customer tab api(s) for orders

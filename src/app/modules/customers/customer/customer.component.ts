@@ -38,6 +38,8 @@ export class CustomerComponent implements OnInit, OnDestroy {
   pageSizeOptions: number[] = [5, 10];
   isLoading: boolean = false;
   pageEvent: PageEvent;
+  SortDescendingOrder: boolean = false;
+  sortByColumn: string;
   constructor(
     private customersService: CustomersService,
     private spinner: NgxSpinnerService,
@@ -67,8 +69,8 @@ export class CustomerComponent implements OnInit, OnDestroy {
   initform() {
     this.customerListForm = this.fb.group({
       searchBy: "",
-      sortByColumn: 'name',
-      sortAscendingOrder: "asc",
+      sortByColumn: "",
+      SortDescendingOrder: false,
       pageNumber: 1,
       pageSize: 10
     })
@@ -100,7 +102,23 @@ export class CustomerComponent implements OnInit, OnDestroy {
     })
     this.unsubscribe.push(customerListSub);
   }
+   sort(column: string) {
 
+    if (this.sortByColumn === column) {
+      this.SortDescendingOrder = !this.SortDescendingOrder;
+    }
+    else {
+      this.sortByColumn = column;
+      this.SortDescendingOrder = false;
+    }
+
+    this.customerListForm.patchValue({
+      sortByColumn: this.sortByColumn,
+      SortDescendingOrder: this.SortDescendingOrder
+    });
+
+    this.getAllCustomers();
+  }
 
   onSearchByValueChange() {
     const { pageNumber, searchBy } = this.customerListForm.controls;
