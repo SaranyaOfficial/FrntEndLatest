@@ -105,6 +105,8 @@ export class FullTableViewComponent implements OnInit, OnDestroy {
   allOrderNames: any[] = [];
   orderName: string = '';
   isLoading:boolean = false;
+  SortDescendingOrder: boolean = false;
+  sortByColumn: string;
 
   constructor(
     private router: Router,
@@ -358,7 +360,7 @@ export class FullTableViewComponent implements OnInit, OnDestroy {
     }
     return this.inventoryForm.getRawValue();
   }
-  sortbtn(name: any) {
+  sort(name: any) {
     this.inventoryForm.controls.sortByColumn.patchValue(name);
     if (!this.inventoryForm.controls.sortDescendingOrder.value) {
       this.inventoryForm.controls.sortDescendingOrder.patchValue(true);
@@ -427,8 +429,8 @@ export class FullTableViewComponent implements OnInit, OnDestroy {
         pageSize: 10,
         orderTypeId: this.orderTypeId || 0,
         orderNickName: inventoryFormValues?.orderNickName || '',
-        sortByColumn: '',
-        sortDescendingOrder: false,
+        sortByColumn: "",
+        SortDescendingOrder: false,
       });
     } else {
       this.inventoryForm = this.fb.group({
@@ -445,8 +447,8 @@ export class FullTableViewComponent implements OnInit, OnDestroy {
         pageNumber: 1,
         pageSize: 10,
         orderTypeId: this.orderTypeId || 0,
-        sortByColumn: '',
-        sortDescendingOrder: false,
+        sortByColumn: "",
+        SortDescendingOrder: false,
       });
     }
   }

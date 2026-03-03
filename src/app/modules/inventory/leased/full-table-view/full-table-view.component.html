@@ -212,18 +212,18 @@
                             <tr class="tablelight text-center">
                                 <th>
                                     Quilt Serial Number <i class="fa fa-sort" aria-hidden="true"
-                                        (click)="sortbtn('serialnumber')"></i>
+                                        (click)="sort('serialnumber')"></i>
                                 </th>
                                 <!-- <i class="fa fa-sort" aria-hidden="true" (click)="sortbtn('quiltstatus')"></i> -->
                                 <th>Quilt Status</th>
                                 <th>Current Location <i class="fa fa-sort" aria-hidden="true"
-                                        (click)="sortbtn('location')"></i> </th>
+                                        (click)="sort('location')"></i> </th>
                                 <th *ngIf="companyAdminRoles.includes(loggedInUserRole)">Order Number</th>
                                 <th>Pallet Number</th>
                                 <th>Ship Date <i class="fa fa-sort" aria-hidden="true"
-                                        (click)="sortbtn('shipdate')"></i></th>
+                                        (click)="sort('shipDate')"></i></th>
                                 <th>Receive Date <i class="fa fa-sort" aria-hidden="true"
-                                        (click)="sortbtn('receivedate')"></i></th>
+                                        (click)="sortbtn('receiveDate')"></i></th>
                                 <th
                                     *ngIf="[this.roleEnum.customerAdmin, this.roleEnum.customerManager, this.roleEnum.globalAdmin].includes(loggedInUserRole)">
                                     <mat-checkbox color="primary"
