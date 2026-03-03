@@ -24,7 +24,7 @@ export class UsersService {
   }
 
   userListing(filterObj: any): Observable<any> {
-    return this.http.get<any>(`${this.API_USERS_URL}/User?RoleId=${filterObj.roleId}&LocationId= ${filterObj.locationId}&SearchBy=${filterObj.searchBy}&SortByColumn=${filterObj.sortByColumn}&SortAscendingOrder=${filterObj.sortAscendingOrder}&PageNumber=${filterObj.pageNumber}&PageSize=${filterObj.pageSize}`);
+    return this.http.get<any>(`${this.API_USERS_URL}/User?RoleId=${filterObj.roleId}&LocationId= ${filterObj.locationId}&SearchBy=${filterObj.searchBy}&SortByColumn=${filterObj.sortByColumn}&SortDescendingOrder=${filterObj.SortDescendingOrder}&PageNumber=${filterObj.pageNumber}&PageSize=${filterObj.pageSize}`);
   }
 
   removeUser(userId: string | number): Observable<any> {

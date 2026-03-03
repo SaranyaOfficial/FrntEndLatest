@@ -44,6 +44,8 @@ export class UsersComponent implements OnInit, OnDestroy {
   length: number;
   pageSize = 10;
   pageSizeOptions: number[] = [5, 10];
+  SortDescendingOrder: boolean = false;
+  sortByColumn: string;
 
   // MatPaginator Output
   pageEvent: PageEvent;
@@ -83,8 +85,8 @@ export class UsersComponent implements OnInit, OnDestroy {
       searchBy: [""],
       roleId: [''],
       locationId: [0],
-      sortByColumn: [''],
-      sortAscendingOrder: [],
+      sortByColumn: "",
+      SortDescendingOrder: false,
       pageNumber: 1,
       pageSize: 10
     })
@@ -125,6 +127,23 @@ export class UsersComponent implements OnInit, OnDestroy {
     })
     this.subscriptions.push(userListSub);
   };
+   sort(column: string) {
+
+    if (this.sortByColumn === column) {
+      this.SortDescendingOrder = !this.SortDescendingOrder;
+    }
+    else {
+      this.sortByColumn = column;
+      this.SortDescendingOrder = false;
+    }
+
+    this.userListForm.patchValue({
+      sortByColumn: this.sortByColumn,
+      SortDescendingOrder: this.SortDescendingOrder
+    });
+
+    this.getUsers();
+  }
 
   openConfirmDeleteModal(id: number) {
     const modalRef = this.ngbModal.open(ConfirmActionComponent, {
