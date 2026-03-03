@@ -21,7 +21,7 @@ export class DistributionService {
   }
 
   distributionListing(filterObj: any): Observable<any> {
-    return this.http.get<any>(`${this.API_USERS_URL}/Distribution?SearchBy=${filterObj.searchBy}&SortByColumn=${filterObj.sortByColumn}&SortAscendingOrder=${filterObj.sortAscendingOrder}&PageNumber=${filterObj.pageNumber}&PageSize=${filterObj.pageSize}`);
+    return this.http.get<any>(`${this.API_USERS_URL}/Distribution?SearchBy=${filterObj.searchBy}&SortByColumn=${filterObj.sortByColumn}&SortDescendingOrder=${filterObj.SortDescendingOrder}&PageNumber=${filterObj.pageNumber}&PageSize=${filterObj.pageSize}`);
   }
 
   removeList(listId: string | number): Observable<any> {
