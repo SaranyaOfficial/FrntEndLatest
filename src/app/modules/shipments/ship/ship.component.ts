@@ -894,6 +894,57 @@ getCustomerGruops(){
     if (this.roleEnum.consignAdmin && !this.orderId) {
       this.orderId = 0;
     }
+
+    // --- FIX: Convert empty strings to null for nullable fields ---
+
+const formValues = { ...this.formValues };
+ 
+// Convert empty strings to null for nullable backend fields
+
+if (formValues.shipmentETAId === "") {
+
+  formValues.shipmentETAId = 1;
+
+}
+
+if (formValues.carrierId === "") {
+
+  formValues.carrierId = null;
+
+}
+
+if (formValues.carrierName === "") {
+
+  formValues.carrierName = null;
+
+}
+
+if (formValues.additionalNotes === "") {
+
+  formValues.additionalNotes = null;
+
+}
+
+if (formValues.proNumber === "") {
+
+  formValues.proNumber = null;
+
+}
+
+if (formValues.shipmentNumber === "") {
+
+  formValues.shipmentNumber = null;
+
+}
+
+if (formValues.airWayBillNo === "") {
+
+  formValues.airWayBillNo = null;
+
+}
+ 
+
+
     const body: any = {
       ...this.formValues,
       inventories: removeDuplicateSerialNumbers(this.newQuilts, this.newPallets, this.palletSerialNumber),
