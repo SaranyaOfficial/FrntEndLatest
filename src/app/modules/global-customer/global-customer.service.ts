@@ -15,7 +15,7 @@ export class GlobalCustomerService {
     return this.http.post<any>(`${this.API_USERS_URL}/Customers/CustGroup`, payload);
   }
   getGlobalCustGroup(filterObj: any): Observable<any> {
-    return this.http.get<any>(`${this.API_USERS_URL}/Customers/GetCustGroups?SearchBy=${filterObj.searchBy}&SortByColumn=${filterObj.sortByColumn}&SortDescendingOrder=${filterObj.sortDescendingOrder}&PageNumber=${filterObj.pageNumber}&PageSize=${filterObj.pageSize}`);
+    return this.http.get<any>(`${this.API_USERS_URL}/Customers/GetCustGroups?SearchBy=${filterObj.searchBy}&SortByColumn=${filterObj.sortByColumn}&SortDescendingOrder=${filterObj.SortDescendingOrder}&PageNumber=${filterObj.pageNumber}&PageSize=${filterObj.pageSize}`);
   }
   getCustGroupDetailsById(custId: string | number): Observable<any> {
     return this.http.get<any>(`${this.API_USERS_URL}/CustGroup/GetCustGroup?id=${custId}`);

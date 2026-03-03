@@ -21,6 +21,8 @@ export class GlobalCustomerComponent implements OnInit {
   totalLists: number;
   pageSizeOptions: number[] = [5, 10];
   isLoading: boolean = false;
+  SortDescendingOrder: boolean = false;
+  sortByColumn: string;
   constructor(
     private spinner: NgxSpinnerService,
     private toastr: ToastrService,
@@ -39,8 +41,8 @@ export class GlobalCustomerComponent implements OnInit {
   initform() {
     this.globalCustomerListForm = this.fb.group({
       searchBy: "",
-      sortByColumn: 'name',
-      sortDescendingOrder: "asc",
+      sortByColumn: "",
+      SortDescendingOrder: false,
       pageNumber: 1,
       pageSize: 10
     })
@@ -62,6 +64,23 @@ export class GlobalCustomerComponent implements OnInit {
       }
     })
     this.unsubscribe.push(listSub);
+  }
+  sort(column: string) {
+
+    if (this.sortByColumn === column) {
+      this.SortDescendingOrder = !this.SortDescendingOrder;
+    }
+    else {
+      this.sortByColumn = column;
+      this.SortDescendingOrder = false;
+    }
+
+    this.globalCustomerListForm.patchValue({
+      sortByColumn: this.sortByColumn,
+      SortDescendingOrder: this.SortDescendingOrder
+    });
+
+    this.getCustGroupList();
   }
 
   paginator(event: any) {
