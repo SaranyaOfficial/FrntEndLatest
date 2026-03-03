@@ -1188,3 +1188,26 @@ input.mat-input-element {
     width: 18px;
   }
 }
+
+//Add New
+
+/* ===== Repair Type Group Header Style ===== */
+
+.cdk-overlay-pane .mat-optgroup-label {
+  font-weight: 700 !important;
+  font-size: 16px !important; /* ← increased */
+  color: #0d2a6b !important;
+  letter-spacing: 0.6px;
+  text-transform: capitalize;
+  padding-top: 10px !important;
+  padding-bottom: 6px !important;
+}
+
+  /* Add separator line below header */
+  .cdk-overlay-pane .mat-optgroup-label::after {
+    content: "";
+    display: block;
+    height: 1px;
+    background: #d5dbea;
+    margin-top: 6px;
+  }
