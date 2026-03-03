@@ -63,12 +63,25 @@
                 <!-- <i class="fas fa-user"></i> -->
                 <div>Service Centers</div>
             </a></li>
-        <li class="menu-item cursor" *ngIf="![this.roleEnum.serviceManager].includes(userRole)" aria-haspopup="true" routerLinkActive="menu-item-active"><a routerLink="/reports"
+      
+            <li class="menu-item cursor" *ngIf="![this.roleEnum.serviceManager].includes(userRole)" aria-haspopup="true" routerLinkActive="menu-item-active"><a routerLink="/reports"
                 routerLinkActive="active">
                 <img src="../../../../assets/logos/ReportsS.svg">
                 <!-- <i class="fas fa-chart-pie"></i> -->
                 <div>Reports</div>
             </a></li>
+         <li class="menu-item cursor"
+          *ngIf="[this.roleEnum.masterAdmin, this.roleEnum.customerManager, this.roleEnum.customerAdmin].includes(userRole)"
+          aria-haspopup="true" routerLinkActive="menu-item-active">
+        <a routerLink="/repair/repair-reports"
+           routerLinkActive="active">
+          <img src="../../../../assets/logos/RepairS.svg">
+          <div>Repair Reports</div>
+        </a>
+      </li>
+
+
+
         <li class="menu-item cursor"
             *ngIf="[this.roleEnum.masterAdmin,this.roleEnum.warehouseUser, this.roleEnum.customerAdmin,this.roleEnum.globalAdmin].includes(userRole)"
             aria-haspopup="true" routerLinkActive="menu-item-active"><a routerLink="/distribution-list"

@@ -70,6 +70,12 @@ const routes: Routes = [
                 path: 'inventory',
                 loadChildren: () => import('../inventory/inventory.module').then((m) => m.InventoryModule)
             },
+             
+            {
+            path: 'repair',
+            loadChildren: () => import('../repair/repair.module').then((m) => m.RepairModule)
+            },
+            
             {
                 path: '',
                 redirectTo: '/dashboard',
