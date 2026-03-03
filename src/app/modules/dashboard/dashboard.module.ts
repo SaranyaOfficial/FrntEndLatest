@@ -55,7 +55,7 @@ const routes: Routes = [
     FilterByLocationComponent,
     MapLocationComponent,
     ChartModalComponent,
-    ThresholdLimitModalComponent
+    ThresholdLimitModalComponent,
     PalletDetailsComponent
   ],
   imports: [
