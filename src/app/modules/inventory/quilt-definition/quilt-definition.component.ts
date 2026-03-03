@@ -15,14 +15,16 @@ import { AddTableRowComponent } from './modal/add-table-row/add-table-row.compon
 })
 export class QuiltDefinitionComponent implements OnInit, OnDestroy {
   tab: string = this.activatedRoute?.snapshot?.queryParams?.tab;
-  private _items$ = new BehaviorSubject<[]>([]);
-  private _items$1 = new BehaviorSubject<[]>([]);
-  private _items$2 = new BehaviorSubject<[]>([]);
+  private _items$ = new BehaviorSubject<any[]>([]);
+  private _items$1 = new BehaviorSubject<any[]>([]);
+  private _items$2 = new BehaviorSubject<any[]>([]);
   private subscriptions: Subscription[] = [];
   private unsubscribe: Subscription[] = [];
   isQuiltDefinitionLoading: boolean = false;
   isQuiltConstructionLoading: boolean = false;
   isQuiltSizeLoading: boolean = false;
+  SortDescendingOrder: boolean = false;
+  sortByColumn: string;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -229,4 +231,58 @@ export class QuiltDefinitionComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.subscriptions.forEach((sb) => sb.unsubscribe());
   }
+  sort(column: string, table: number) {
+
+    // Toggle sorting direction
+    if (this.sortByColumn === column) {
+      this.SortDescendingOrder = !this.SortDescendingOrder;
+    } else {
+      this.sortByColumn = column;
+      this.SortDescendingOrder = false;
+    }
+
+    let data: any[] = [];
+
+    if (table === 1) { // Quilt Definition
+      data = [...this._items$.value];
+    }
+    else if (table === 2) { // Quilt Construction
+      data = [...this._items$1.value];
+    }
+    else if (table === 3) { // Quilt Size
+      data = [...this._items$2.value];
+    }
+
+    // Perform sorting
+    data.sort((a, b) => {
+      let valA = a[column];
+      let valB = b[column];
+
+      // Normalize null/undefined
+      valA = valA == null ? '' : valA;
+      valB = valB == null ? '' : valB;
+
+      // Convert numbers to numbers, strings to lowercase strings
+      if (typeof valA === 'string') valA = valA.toLowerCase();
+      if (typeof valB === 'string') valB = valB.toLowerCase();
+
+
+      if (this.SortDescendingOrder)
+        return valA < valB ? 1 : -1;
+
+      return valA > valB ? 1 : -1;
+    });
+
+    // Push updates back into BehaviorSubject
+    if (table === 1) {
+      this._items$.next(data);
+    }
+    else if (table === 2) {
+      this._items$1.next(data);
+    }
+    else if (table === 3) {
+      this._items$2.next(data);
+    }
+  }
+
 }

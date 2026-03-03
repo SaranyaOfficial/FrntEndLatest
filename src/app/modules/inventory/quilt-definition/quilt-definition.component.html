@@ -13,7 +13,12 @@
         <table class="table mt-3">
             <thead>
                 <tr class="tablelight text-center">
-                    <th width="20%">Type</th>
+                  <th width="20%" (click)="sort('type',1)" class="cursor">
+                    <div class="list-type-header text-center">
+                      Type
+                      <i class="fa fa-sort ms-2" aria-hidden="true"></i>
+                    </div>
+                  </th>
                     <th width="20%">
                         Description
                     </th>
@@ -83,7 +88,12 @@
                 <table class="table mt-3">
                     <thead>
                         <tr class="tablelight text-center">
-                            <th width="33.33%">Type</th>
+                           <th style="width: 33.33%;" (click)="sort('type',2)" class="cursor">
+                            <div class="list-type-header text-center">
+                              Type
+                              <i class="fa fa-sort ms-2" aria-hidden="true"></i>
+                            </div>
+                          </th>
                             <th width="33.33%">
                                 Construction
                             </th>
@@ -147,7 +157,12 @@
                 <table class="table mt-3">
                     <thead>
                         <tr class="tablelight text-center">
-                            <th>Type</th>
+                             <th (click)="sort('type',3)" class="cursor">
+                          <div class="list-type-header text-center">
+                            Type
+                            <i class="fa fa-sort ms-2" aria-hidden="true"></i>
+                          </div>
+                        </th>
                             <th>
                                 Size
                             </th>
