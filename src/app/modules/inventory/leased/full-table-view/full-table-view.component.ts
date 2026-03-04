@@ -362,12 +362,12 @@ export class FullTableViewComponent implements OnInit, OnDestroy {
   }
   sort(name: any) {
     this.inventoryForm.controls.sortByColumn.patchValue(name);
-    if (!this.inventoryForm.controls.sortDescendingOrder.value) {
-      this.inventoryForm.controls.sortDescendingOrder.patchValue(true);
+    if (!this.inventoryForm.controls.SortDescendingOrder.value) {
+      this.inventoryForm.controls.SortDescendingOrder.patchValue(true);
       this.inventoryForm.controls['pageNumber'].patchValue(1);
       this.getInventoryDetailsByOrderNumber();
     } else {
-      this.inventoryForm.controls.sortDescendingOrder.patchValue(false);
+      this.inventoryForm.controls.SortDescendingOrder.patchValue(false);
       this.inventoryForm.controls['pageNumber'].patchValue(1);
       this.getInventoryDetailsByOrderNumber();
     }
@@ -413,7 +413,7 @@ export class FullTableViewComponent implements OnInit, OnDestroy {
       this.dataSharingService.data['inventoryForm'] != null &&
       this.dataSharingService.data['inventoryForm'] != undefined
     ) {
-      const inventoryFormValues = this.dataSharingService.data['inventoryForm'];
+      const inventoryFormValues: any = this.dataSharingService.data['inventoryForm'];
       this.inventoryForm = this.fb.group({
         customerNumber: inventoryFormValues?.customerNumber,
         customerName: inventoryFormValues?.customerName,
