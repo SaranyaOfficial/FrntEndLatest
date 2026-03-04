@@ -398,7 +398,7 @@ export class FullTableViewComponent implements OnInit, OnDestroy {
         ? obj[key] === 0
         : key === 'pageNumber'
           ? obj[key] === 1
-          : key === 'sortDescendingOrder'
+          : key === 'SortDescendingOrder'
             ? obj[key] === false
             : key === 'pageSize'
               ? obj[key] === 10
