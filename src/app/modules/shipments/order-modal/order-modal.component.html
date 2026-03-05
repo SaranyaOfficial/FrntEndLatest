@@ -1,0 +1,60 @@
+<div class="px-3 py-4 bg-color">
+
+    <div class="text-center main-color fs-18 fw-600 mb-3">Order Number : {{orderDetails?.orderNumber}}
+    </div>
+    <div class="text-center main-color fs-18 fw-600 mb-3">Shipment Number : {{orderDetails?.shipmentNumber}}</div>
+    <div class="py-2" fxLayout="row" fxLayoutAlign="space-evenly center">
+        <p class="mb-0 main-color fs-16">Origin : <span class="fw-600">{{orderDetails?.origin}}</span></p>
+        <p class="mb-0 main-color fs-16">Destination : <span class="fw-600">{{orderDetails?.destination}}</span></p>
+    </div>
+    <ng-container *ngIf="!isLoading; else loader">
+    <ng-container *ngIf="items$ | async as fullShipmentDetail;">
+        <ng-container *ngIf="fullShipmentDetail && fullShipmentDetail.length > 0">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr class="tablehead text-center">
+                            <th class="text-white">
+                                Serial Number
+                            </th>
+                            <th class="text-white">Status</th>
+                            <th class="text-white">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="text-center" *ngFor="let data of fullShipmentDetail">
+                            <td>
+                                {{data['serialNumber']}}
+                            </td>
+                            <td class="fw-bold text-uppercase" [class]="data['status']=='Received' ? 'text-green': '' ">
+                                {{data['status']}}</td>
+                            <td>
+                                {{data['date'] ? (data['date'] |date: 'MM/dd/yyyy') : '--'}}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-center main-color fs-18 fw-600 mb-3">Additional Notes : {{orderDetails.additionalNotes}}
+            </div>
+
+            <div fxLayout="row" fxLayoutAlign="space-evenly center">
+                <button class="btn okcolor p-12" (click)="modal.dismiss()">
+                    Ok
+                </button>
+                <button class="btn btnborder" (click)="getBillOfLading()">
+                    Bill of Lading
+                </button>
+                <!-- <button class="btn cancel-color p-12 " (click)="modal.dismiss()">
+                    Cancel
+                </button> -->
+            </div>
+        </ng-container>
+    </ng-container>
+</ng-container>
+<ng-template #loader>
+    
+    <app-loader></app-loader>
+   
+</ng-template>
+</div>
